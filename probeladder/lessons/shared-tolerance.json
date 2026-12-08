@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "title": "Two readings share one resistor value",
+  "lesson": "Both measurements depend on the same R1. Compare planning after a=3.200 and b=1.599 with refinement 0 and 1.",
+  "rails": {
+    "0": 0,
+    "VCC": 5
+  },
+  "meter": {
+    "input_ohms": "10M",
+    "resolution_v": "0.001",
+    "accuracy_pct": "0.05",
+    "counts": 1
+  },
+  "resistors": [
+    {
+      "id": "R1",
+      "a": "VCC",
+      "b": "A",
+      "ohms": "10k",
+      "tolerance_pct": 30
+    },
+    {
+      "id": "R2",
+      "a": "A",
+      "b": "B",
+      "ohms": "10k",
+      "tolerance_pct": 0
+    },
+    {
+      "id": "R3",
+      "a": "B",
+      "b": "0",
+      "ohms": "10k",
+      "tolerance_pct": 0
+    }
+  ],
+  "probes": [
+    {
+      "id": "a",
+      "red": "A",
+      "black": "0"
+    },
+    {
+      "id": "b",
+      "red": "B",
+      "black": "0"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "correct-tail",
+      "description": "The ladder ends in a 10k resistor.",
+      "changes": {}
+    },
+    {
+      "id": "wrong-tail",
+      "description": "The ladder ends in an 8.2k resistor.",
+      "changes": {
+        "R3": {
+          "ohms": "8.2k",
+          "tolerance_pct": 0
+        }
+      }
+    }
+  ]
+}

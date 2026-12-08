@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "title": "Three dividers, two readings",
+  "lesson": "Probe A first. A low reading calls for B, while a high reading calls for C. Each fixed pair leaves two assembly hypotheses tied.",
+  "rails": {
+    "0": 0,
+    "VCC": 5
+  },
+  "meter": {
+    "input_ohms": "10M",
+    "resolution_v": "0.001",
+    "accuracy_pct": "0.1",
+    "counts": 1
+  },
+  "resistors": [
+    {
+      "id": "RA1",
+      "a": "VCC",
+      "b": "A",
+      "ohms": "20k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RA2",
+      "a": "A",
+      "b": "0",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RB1",
+      "a": "VCC",
+      "b": "B",
+      "ohms": "20k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RB2",
+      "a": "B",
+      "b": "0",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RC1",
+      "a": "VCC",
+      "b": "C",
+      "ohms": "20k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RC2",
+      "a": "C",
+      "b": "0",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    }
+  ],
+  "probes": [
+    {
+      "id": "a",
+      "red": "A",
+      "black": "0"
+    },
+    {
+      "id": "b",
+      "red": "B",
+      "black": "0"
+    },
+    {
+      "id": "c",
+      "red": "C",
+      "black": "0"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "as-designed",
+      "description": "All three dividers have 20k upper resistors.",
+      "changes": {}
+    },
+    {
+      "id": "b-high",
+      "description": "The upper resistor in B is 10k.",
+      "changes": {
+        "RB1": {
+          "ohms": "10k",
+          "tolerance_pct": 1
+        }
+      }
+    },
+    {
+      "id": "a-high",
+      "description": "The upper resistor in A is 10k.",
+      "changes": {
+        "RA1": {
+          "ohms": "10k",
+          "tolerance_pct": 1
+        }
+      }
+    },
+    {
+      "id": "a-c-high",
+      "description": "The upper resistors in both A and C are 10k.",
+      "changes": {
+        "RA1": {
+          "ohms": "10k",
+          "tolerance_pct": 1
+        },
+        "RC1": {
+          "ohms": "10k",
+          "tolerance_pct": 1
+        }
+      }
+    }
+  ]
+}

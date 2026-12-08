@@ -1,0 +1,5 @@
+{
+  "engine": "ngspice-45.2",
+  "nominal_operating_points": 30,
+  "maximum_absolute_difference_v": 4.440892098500626e-16
+}

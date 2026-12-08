@@ -1,0 +1,17 @@
+{
+  "seed": 7219,
+  "electrical": {
+    "circuits": 320,
+    "direct_loaded_solves_checked": 6780,
+    "explicit_corner_samples": 660
+  },
+  "planner": {
+    "cases": 400,
+    "probe_budgets_matched": 1598,
+    "final_ambiguity_histogram": {
+      "1": 71,
+      "2": 196,
+      "3": 133
+    }
+  }
+}

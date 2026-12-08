@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probeladder"
+version = "0.1.0"
+description = "Find the next useful multimeter reading in a passive DC circuit"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = []
+
+[project.scripts]
+probeladder = "probeladder.__main__:main"
+
+[tool.setuptools]
+packages = ["probeladder"]
+
+[tool.setuptools.package-data]
+probeladder = ["lessons/*.json"]

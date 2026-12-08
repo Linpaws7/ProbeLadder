@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "title": "Use both meter leads",
+  "lesson": "Measuring L minus R uses the sign of the bridge imbalance. Positive and negative readings point to different sides.",
+  "rails": {
+    "0": 0,
+    "VCC": 5
+  },
+  "meter": {
+    "input_ohms": "10M",
+    "resolution_v": "0.001",
+    "accuracy_pct": "0.1",
+    "counts": 1
+  },
+  "resistors": [
+    {
+      "id": "RL1",
+      "a": "VCC",
+      "b": "L",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RL2",
+      "a": "L",
+      "b": "0",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RR1",
+      "a": "VCC",
+      "b": "R",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    },
+    {
+      "id": "RR2",
+      "a": "R",
+      "b": "0",
+      "ohms": "10k",
+      "tolerance_pct": 1
+    }
+  ],
+  "probes": [
+    {
+      "id": "left",
+      "red": "L",
+      "black": "0"
+    },
+    {
+      "id": "right",
+      "red": "R",
+      "black": "0"
+    },
+    {
+      "id": "bridge",
+      "red": "L",
+      "black": "R"
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "balanced",
+      "description": "The two nominal divider ratios match.",
+      "changes": {}
+    },
+    {
+      "id": "left-top-high",
+      "description": "The upper-left resistor is 11k.",
+      "changes": {
+        "RL1": {
+          "ohms": "11k",
+          "tolerance_pct": 1
+        }
+      }
+    },
+    {
+      "id": "right-top-high",
+      "description": "The upper-right resistor is 11k.",
+      "changes": {
+        "RR1": {
+          "ohms": "11k",
+          "tolerance_pct": 1
+        }
+      }
+    }
+  ]
+}
